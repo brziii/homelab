@@ -1,0 +1,17 @@
+# Jellyfin with Intel Quick Sync hardware transcoding.
+# Host paths are examples; adjust to your own mounts.
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    restart: unless-stopped
+    ports:
+      - "8096:8096"
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128   # iGPU passed through from the Proxmox host
+    volumes:
+      - ./config:/config
+      - ./cache:/cache
+      - /srv/media:/media:ro                      # media library, read-only
+    environment:
+      - TZ=Etc/UTC                                # set to your own time zone

@@ -1,0 +1,7 @@
+# Never commit secrets or real environment details
+.env
+*.key
+*.pem
+secrets/
+compose/*/config/
+compose/*/cache/
